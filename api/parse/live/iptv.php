@@ -268,27 +268,16 @@ $channels = [
 
 ];
 
-// 验证token参数
-$token = $_GET['token'] ?? '';
+// 获取请求中的id参数
 $id = $_GET['id'] ?? '';
 
-// 设置有效token，你可以修改这里的值
-$validToken = "free"; // 请修改为你自己的token
-
-// 检查token是否正确
-if ($token !== $validToken) {
-    // token不正确，跳转到指定链接
-    header('Location: https://heyunfei.eu.org/token/playlist.m3u8');
-    exit;
-}
-
-// 如果token正确，继续检查id参数
+// 检查id是否存在并返回相应的链接
 if (array_key_exists($id, $channels)) {
     header('Location: ' . $channels[$id]);
-    exit;
+    exit; // 确保重定向后停止执行
 } else {
-    // 如果没有找到频道，跳转到指定链接
-    header('Location: https://heyunfei.eu.org/error/playlist.m3u8');
-    exit;
+    // 如果没有找到频道，跳转到指定链接 abc
+    header('Location: https://heyunfei.eu.org/tishi/playlist.m3u8');
+    exit; // 确保跳转后停止执行后续代码
 }
 ?>
